@@ -167,10 +167,10 @@ export function PortfolioView({
       {/* Single-screen centered digital visiting card */}
       <section
         aria-label="हर्ष राठौर परिचय"
-        className="safe-pad-page relative z-10 flex min-h-dvh w-full max-w-[520px] flex-col items-center justify-between md:max-w-[680px]"
+        className="safe-pad-page relative z-10 flex min-h-dvh w-full max-w-[520px] flex-col items-center justify-between !pt-0 md:max-w-[680px]"
       >
-        <div className="flex w-full flex-1 flex-col items-center justify-center">
-          {/* PORTRAIT STAGE — edge-to-edge top bleed on mobile, atmospheric fade on desktop */}
+        <div className="flex w-full flex-1 flex-col items-center justify-start md:justify-center">
+          {/* PORTRAIT STAGE — full unobstructed face, hair, beard, chin, neck & shoulders */}
           <div className="relative flex w-screen max-w-[620px] items-end justify-center sm:w-full">
             {/* Soft breathing saffron radial glow behind portrait */}
             <motion.div
@@ -191,9 +191,9 @@ export function PortfolioView({
               <div className="saffron-aura animate-glow-breathe h-full w-full rounded-full" />
             </motion.div>
 
-            {/* Portrait image blended seamlessly (no card, no circle, no boxy corners) */}
+            {/* Portrait image — opaque top 85%, soft fade ONLY in final 15% */}
             <motion.div
-              className="relative h-[clamp(192px,37dvh,405px)] w-full max-w-[500px] overflow-visible sm:h-[clamp(285px,44dvh,420px)] md:h-[clamp(340px,46dvh,455px)] md:w-[500px]"
+              className="relative aspect-[3/3.35] w-full max-w-[460px] overflow-hidden sm:max-w-[480px] md:h-[min(48dvh,470px)] md:w-[440px] md:aspect-auto"
               initial={
                 instant
                   ? { opacity: 1, y: 0, scale: 1 }
@@ -222,20 +222,14 @@ export function PortfolioView({
                   decoding="async"
                   fetchPriority="high"
                   draggable={false}
-                  className="portrait-mask-mobile h-full w-full object-cover object-[50%_18%] select-none"
+                  className="portrait-image select-none"
                 />
               </picture>
-
-              {/* Soft ivory veil merging bottom edge seamlessly behind name */}
-              <div
-                className="portrait-bottom-veil pointer-events-none absolute inset-x-0 -bottom-[2px] h-[44%]"
-                aria-hidden="true"
-              />
             </motion.div>
           </div>
 
-          {/* TYPOGRAPHY BLOCK — overlaps slightly into the silky bottom fade */}
-          <div className="relative z-10 -mt-3 flex w-full flex-col items-center text-center sm:-mt-7">
+          {/* TYPOGRAPHY BLOCK — positioned cleanly below portrait with a small gap */}
+          <div className="relative z-10 mt-2.5 flex w-full flex-col items-center text-center sm:mt-3">
             {/* 0.7s — Name reveals upward with smooth fade */}
             <motion.h1
               className="hindi-name text-[clamp(2.2rem,9.8vw,3.15rem)] tracking-[-0.015em] text-[#181818] md:text-[3.45rem]"
