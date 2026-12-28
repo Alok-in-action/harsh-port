@@ -130,10 +130,9 @@ export function CinematicIntro({
     <motion.div
       role="region"
       aria-label="परिचय वीडियो"
-      className="fixed inset-0 z-50 flex h-dvh w-full items-center justify-center overflow-hidden select-none"
+      className="intro-container flex items-center justify-center select-none"
       style={{
-        background:
-          'radial-gradient(circle at 50% 45%, #3d1b06 0%, #1d0d04 58%, #140902 100%)',
+        backgroundColor: '#1a0b03',
         willChange: 'opacity, transform, filter',
       }}
       initial={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
@@ -154,22 +153,21 @@ export function CinematicIntro({
         }
       }}
     >
-      {/* Ambient blurred flag backdrop on ALL screen sizes so tall narrow phones
-          and wide desktops never show black bars or clip the flag text */}
+      {/* Desktop-only ambient blurred backdrop so vertical 9:16 video stays crisp on wide screens */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 hidden md:block"
         aria-hidden="true"
       >
         <img
           src="/intro-poster.jpg"
           alt=""
-          className="h-full w-full scale-115 object-cover opacity-55 blur-3xl saturate-125"
+          className="h-full w-full scale-110 object-cover opacity-40 blur-3xl saturate-125"
         />
-        <div className="absolute inset-0 bg-[#1a0b03]/32" />
+        <div className="absolute inset-0 bg-[#1a0b03]/40" />
       </div>
 
-      {/* Main vertical full-screen intro video — preserves full flag + text without clipping */}
-      <div className="relative flex h-full w-full items-center justify-center md:max-w-[calc(100dvh*9/16)] md:shadow-[0_0_90px_rgba(0,0,0,0.65)]">
+      {/* Edge-to-edge full-screen mobile intro video */}
+      <div className="relative h-full w-full md:max-w-[calc(100dvh*9/16)] md:shadow-[0_0_90px_rgba(0,0,0,0.65)]">
         <video
           ref={videoRef}
           src="/intro.mp4"
@@ -183,7 +181,6 @@ export function CinematicIntro({
           onPlay={handleVideoPlay}
           onEnded={handleVideoEnded}
           onError={handleVideoError}
-          className="h-full w-full object-contain object-center md:object-cover"
         />
 
         {/* Subtle top & bottom gradient scrims for crisp Skip button & saffron bar contrast */}
@@ -192,12 +189,12 @@ export function CinematicIntro({
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 via-black/15 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/45 via-black/10 to-transparent"
           aria-hidden="true"
         />
       </div>
 
-      {/* Transparent top-right Skip button with >= 48px accessible hit target */}
+      {/* Transparent top-right Skip button floating over the video */}
       <button
         type="button"
         onClick={triggerExit}
@@ -234,9 +231,9 @@ export function CinematicIntro({
         </motion.div>
       )}
 
-      {/* Thin saffron progress bar along bottom edge */}
+      {/* Thin saffron progress bar at absolute bottom edge */}
       <div
-        className="safe-bar-bottom pointer-events-none fixed inset-x-0 z-20 h-[3px] w-full bg-white/18"
+        className="progress-bar pointer-events-none z-20 bg-white/18"
         aria-hidden="true"
       >
         <div
