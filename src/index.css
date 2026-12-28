@@ -405,12 +405,18 @@
   line-height: 1.5;
 }
 
-/* Social pill subtle elevation & touch ergonomics */
+/* Social & contact pill subtle elevation & touch ergonomics */
 .social-pill {
-  min-height: 52px;
+  min-height: 46px;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
+}
+
+@media (min-height: 700px) {
+  .social-pill {
+    min-height: 50px;
+  }
 }
 
 .social-pill-x {
@@ -443,6 +449,69 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
+.contact-pill-call {
+  background: rgba(255, 255, 255, 0.92);
+  color: #c74f00;
+  border: 1px solid rgba(230, 92, 0, 0.22);
+  box-shadow:
+    0 8px 20px -12px rgba(230, 92, 0, 0.24),
+    0 2px 8px -4px rgba(24, 24, 24, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.contact-pill-wa {
+  background: rgba(255, 255, 255, 0.92);
+  color: #128c7e;
+  border: 1px solid rgba(37, 211, 102, 0.26);
+  box-shadow:
+    0 8px 20px -12px rgba(37, 211, 102, 0.24),
+    0 2px 8px -4px rgba(24, 24, 24, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.contact-pill-mail {
+  background: rgba(255, 255, 255, 0.92);
+  color: #2c2623;
+  border: 1px solid rgba(24, 24, 24, 0.14);
+  box-shadow:
+    0 8px 20px -12px rgba(24, 24, 24, 0.2),
+    0 2px 8px -4px rgba(24, 24, 24, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.action-chip {
+  min-height: 44px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  background: rgba(255, 252, 247, 0.78);
+  color: #2a2420;
+  border: 1px solid rgba(230, 92, 0, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px -8px rgba(230, 92, 0, 0.18);
+}
+
+/* Expanding saffron tap ripple */
+@keyframes saffron-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.saffron-tap-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(0);
+  animation: saffron-ripple 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
 /* Graceful keyboard focus ring */
 .focus-saffron:focus-visible {
   outline: 2px solid var(--color-saffron-deep);
@@ -461,12 +530,14 @@
   .animate-mote,
   .animate-social-aura,
   .pill-halo-ring,
-  .pill-sheen::after {
+  .pill-sheen::after,
+  .saffron-tap-ripple {
     animation: none !important;
   }
 
   .pill-halo-ring,
-  .animate-mote {
+  .animate-mote,
+  .saffron-tap-ripple {
     opacity: 0 !important;
   }
 }
@@ -485,5 +556,25 @@
   .social-pill-fb:hover {
     border-color: rgba(24, 119, 242, 0.4);
     background: #ffffff;
+  }
+
+  .contact-pill-call:hover {
+    border-color: rgba(230, 92, 0, 0.45);
+    background: #ffffff;
+  }
+
+  .contact-pill-wa:hover {
+    border-color: rgba(37, 211, 102, 0.48);
+    background: #ffffff;
+  }
+
+  .contact-pill-mail:hover {
+    border-color: rgba(24, 24, 24, 0.34);
+    background: #ffffff;
+  }
+
+  .action-chip:hover {
+    border-color: rgba(230, 92, 0, 0.42);
+    background: rgba(255, 255, 255, 0.95);
   }
 }

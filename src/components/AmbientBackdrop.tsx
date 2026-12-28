@@ -160,6 +160,56 @@ export function AmbientBackdrop() {
         );
       })}
 
+      {/* Subtle whisper-faint Ujjain Mahakal temple shikhara skyline along horizon */}
+      <svg
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[155px] w-full opacity-[0.048] sm:h-[185px] md:h-[220px]"
+        viewBox="0 0 1200 220"
+        fill="none"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="ujjainFade" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#8C3B00" stopOpacity="0" />
+            <stop offset="18%" stopColor="#8C3B00" stopOpacity="0.9" />
+            <stop offset="50%" stopColor="#5C2800" stopOpacity="1" />
+            <stop offset="82%" stopColor="#8C3B00" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#8C3B00" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {/* Fine architectural Nagara temple shikhara silhouette — Mahakal / Shipra Ghat feel */}
+        <path
+          d="M0 196 H165 L178 182 H208 L214 166 L220 156 L226 166 L232 182 H258 L266 172 H286 L296 150 L306 172 H324 V196
+             H390 L404 176 H420 L428 148 L434 134 L440 148 L448 176 H468 L476 160 H494
+             L506 130 C516 104, 526 84, 534 74 C538 70, 540 64, 540 56 C540 64, 542 70, 546 74 C554 84, 564 104, 574 130
+             L586 156 H598
+             C604 114, 616 74, 636 42 C642 32, 646 24, 648 16 C650 24, 654 32, 660 42 C680 74, 692 114, 698 156
+             H712 L724 128 C734 102, 744 82, 752 72 C756 68, 758 62, 758 54 C758 62, 760 68, 764 72 C772 82, 782 102, 792 128
+             L804 160 H824 L832 176 H852 L860 148 L866 134 L872 148 L880 176 H898 L912 196
+             H956 V174 L966 152 L976 174 H998 L1006 162 L1014 148 L1022 162 L1030 182 H1058 L1070 196 H1200"
+          stroke="url(#ujjainFade)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Kalasha finial & subtle urushringa lines on central shikhara */}
+        <path
+          d="M648 10 V20 M643 22 H653 M624 156 C628 118, 637 88, 648 64 C659 88, 668 118, 672 156 M614 182 H682 M604 192 H692 M636 182 V168 C636 162, 641 157, 648 157 C655 157, 660 162, 660 168 V182"
+          stroke="url(#ujjainFade)"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Subtle arched Shipra ghat steps & water reflection lines */}
+        <path
+          d="M80 206 H1120 M160 214 H1040"
+          stroke="url(#ujjainFade)"
+          strokeWidth="0.9"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+      </svg>
+
       {/* Subtle warm top tricolor hairline glow */}
       <div
         className="absolute inset-x-0 top-0 h-[2px]"

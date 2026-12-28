@@ -154,21 +154,22 @@ export function CinematicIntro({
         }
       }}
     >
-      {/* Desktop ambient blurred backdrop so vertical 9:16 video stays crisp & full-aspect */}
+      {/* Ambient blurred flag backdrop on ALL screen sizes so tall narrow phones
+          and wide desktops never show black bars or clip the flag text */}
       <div
-        className="pointer-events-none absolute inset-0 hidden md:block"
+        className="pointer-events-none absolute inset-0"
         aria-hidden="true"
       >
         <img
           src="/intro-poster.jpg"
           alt=""
-          className="h-full w-full scale-110 object-cover opacity-35 blur-3xl saturate-125"
+          className="h-full w-full scale-115 object-cover opacity-55 blur-3xl saturate-125"
         />
-        <div className="absolute inset-0 bg-[#1a0b03]/45" />
+        <div className="absolute inset-0 bg-[#1a0b03]/32" />
       </div>
 
-      {/* Main vertical full-screen mobile video container */}
-      <div className="relative h-full w-full md:flex md:max-w-[calc(100dvh*9/16)] md:items-center md:justify-center md:shadow-[0_0_90px_rgba(0,0,0,0.65)]">
+      {/* Main vertical full-screen intro video — preserves full flag + text without clipping */}
+      <div className="relative flex h-full w-full items-center justify-center md:max-w-[calc(100dvh*9/16)] md:shadow-[0_0_90px_rgba(0,0,0,0.65)]">
         <video
           ref={videoRef}
           src="/intro.mp4"
@@ -182,7 +183,7 @@ export function CinematicIntro({
           onPlay={handleVideoPlay}
           onEnded={handleVideoEnded}
           onError={handleVideoError}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-contain object-center md:object-cover"
         />
 
         {/* Subtle top & bottom gradient scrims for crisp Skip button & saffron bar contrast */}
